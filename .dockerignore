@@ -8,7 +8,12 @@ venv/
 .gitignore
 tests/
 docs/
+infra/
+.terraform/
+.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 .env
 .env.*
+*.md
+!README.md
