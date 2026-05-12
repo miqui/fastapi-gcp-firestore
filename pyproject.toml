@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fastapi-gcp-firestore"
+version = "0.1.0"
+description = "Sample FastAPI service backed by Google Cloud Firestore and deployable to Cloud Run."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [
+  { name = "Nous Research" }
+]
+dependencies = [
+  "fastapi>=0.115.0,<1.0.0",
+  "google-cloud-firestore>=2.20.0,<3.0.0",
+  "pydantic-settings>=2.4.0,<3.0.0",
+  "uvicorn>=0.30.0,<1.0.0",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.27.0,<1.0.0",
+  "pytest>=8.3.0,<9.0.0",
+  "ruff>=0.6.0,<1.0.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
